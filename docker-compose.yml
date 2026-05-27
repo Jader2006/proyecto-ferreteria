@@ -1,0 +1,20 @@
+
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: tornillo_feliz_db
+    restart: always
+    environment:
+      POSTGRES_DB: tornillo_feliz
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+
+volumes:
+  postgres_data:

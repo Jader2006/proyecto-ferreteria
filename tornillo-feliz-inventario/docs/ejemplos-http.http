@@ -1,0 +1,92 @@
+### Login
+POST http://localhost:8080/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "usuario@empresa.com",
+  "password": "contrasena-segura"
+}
+
+### Crear usuario (solo ADMIN)
+POST http://localhost:8080/api/v1/usuarios
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nombre": "Encargado de compras",
+  "email": "compras@empresa.com",
+  "password": "contrasena-segura",
+  "role": "COMPRAS"
+}
+
+### Editar usuario (solo ADMIN)
+PUT http://localhost:8080/api/v1/usuarios/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nombre": "Vendedor mostrador",
+  "email": "vendedor@empresa.com",
+  "password": "",
+  "role": "VENDEDOR",
+  "activo": true
+}
+
+### Eliminar usuario / dejar inactivo (solo ADMIN)
+DELETE http://localhost:8080/api/v1/usuarios/1
+Authorization: Bearer {{token}}
+
+### Productividad dashboard (ADMIN o CONTADOR)
+GET http://localhost:8080/api/v1/dashboard/productividad
+Authorization: Bearer {{token}}
+
+### Asociar proveedor a producto para abastecimiento (ADMIN o COMPRAS)
+POST http://localhost:8080/api/v1/producto-proveedores
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "productoId": 1,
+  "proveedorId": 1,
+  "precioCompra": 55000,
+  "tiempoEntregaDias": 3
+}
+
+### Crear producto
+POST http://localhost:8080/api/v1/productos
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "codigo": "PIN-001",
+  "nombre": "Pintura blanca galon",
+  "descripcion": "Pintura vinilica color blanco",
+  "categoria": "Pinturas",
+  "precioVenta": 68000,
+  "stockActual": 12,
+  "stockMinimo": 4
+}
+
+### Registrar venta
+POST http://localhost:8080/api/v1/ventas
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "productoId": 1,
+  "cantidad": 2,
+  "observacion": "Venta en mostrador"
+}
+
+### Registrar compra
+POST http://localhost:8080/api/v1/compras
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "productoId": 1,
+  "proveedorId": 1,
+  "cantidad": 20,
+  "precioUnitario": 8500,
+  "observacion": "Reposicion por stock bajo"
+}
