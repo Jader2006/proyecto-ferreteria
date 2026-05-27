@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tornillo Feliz | Inventario</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-body">
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="index.html" aria-label="Tornillo Feliz">
+                <img class="brand-logo" src="assets/logo.png" alt="Logo El Tornillo Feliz">
+                <span>
+                    <strong>Tornillo Feliz</strong>
+                    <small>Inventario</small>
+                </span>
+            </a>
+
+            <nav class="nav-list" aria-label="Navegacion principal">
+                <button class="nav-item active" data-view="dashboard">Panel</button>
+                <button class="nav-item" data-view="usuarios" data-roles="ADMIN">Usuarios</button>
+                <button class="nav-item" data-view="productos">Productos</button>
+                <button class="nav-item" data-view="proveedores">Proveedores</button>
+                <button class="nav-item" data-view="operaciones">Compras y ventas</button>
+                <button class="nav-item" data-view="abastecimiento">Abastecimiento</button>
+                <button class="nav-item" data-view="alertas">Alertas</button>
+                <button class="nav-item" data-view="movimientos">Movimientos</button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-pill">
+                    <span id="userInitials">TF</span>
+                    <div>
+                        <strong id="userName">Usuario</strong>
+                        <small id="userRole">Rol</small>
+                    </div>
+                </div>
+                <button class="ghost-btn full" id="logoutBtn">Salir</button>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">Gestion operativa</p>
+                    <h1 id="viewTitle">Panel de control</h1>
+                </div>
+                <div class="topbar-actions">
+                    <label class="search-box" for="globalSearch">
+                        <span>Buscar</span>
+                        <input id="globalSearch" type="search" placeholder="Producto o proveedor">
+                    </label>
+                    <button class="primary-btn" id="refreshBtn">Actualizar</button>
+                </div>
+            </header>
+
+            <section class="view active" id="dashboardView">
+                <div class="metric-grid">
+                    <article class="metric-card accent-blue">
+                        <span>Inventario</span>
+                        <strong id="metricInventory">$0</strong>
+                        <small>Valor actual</small>
+                    </article>
+                    <article class="metric-card accent-green">
+                        <span>Ventas</span>
+                        <strong id="metricSales">$0</strong>
+                        <small>Total registrado</small>
+                    </article>
+                    <article class="metric-card accent-yellow">
+                        <span>Productos</span>
+                        <strong id="metricProducts">0</strong>
+                        <small>Activos</small>
+                    </article>
+                    <article class="metric-card accent-red">
+                        <span>Alertas</span>
+                        <strong id="metricAlerts">0</strong>
+                        <small>Pendientes</small>
+                    </article>
+                </div>
+
+                <div class="content-grid">
+                    <section class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <p class="eyebrow">Inventario sensible</p>
+                                <h2>Stock bajo</h2>
+                            </div>
+                            <button class="ghost-btn" data-jump="productos">Ver productos</button>
+                        </div>
+                        <div class="compact-list" id="lowStockList"></div>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <p class="eyebrow">Actividad</p>
+                                <h2>Ultimos movimientos</h2>
+                            </div>
+                            <button class="ghost-btn" data-jump="movimientos">Historial</button>
+                        </div>
+                        <div class="compact-list" id="recentMovementList"></div>
+                    </section>
+                </div>
+
+                <section class="panel analytics-panel" id="analyticsPanel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">Productividad</p>
+                            <h2>Ventas y rentabilidad</h2>
+                        </div>
+                    </div>
+                    <div class="analytics-summary">
+                        <article>
+                            <span>Vendido hoy</span>
+                            <strong id="salesToday">$0</strong>
+                        </article>
+                        <article>
+                            <span>Vendido semana</span>
+                            <strong id="salesWeek">$0</strong>
+                        </article>
+                        <article>
+                            <span>Vendido mes</span>
+                            <strong id="salesMonth">$0</strong>
+                        </article>
+                        <article>
+                            <span>Ganancia estimada mes</span>
+                            <strong id="estimatedProfit">$0</strong>
+                        </article>
+                    </div>
+                    <div class="chart-grid">
+                        <article>
+                            <h3>Ventas ultimos 6 meses</h3>
+                            <div class="bar-chart" id="monthlySalesChart"></div>
+                        </article>
+                        <article>
+                            <h3>Productos mas vendidos</h3>
+                            <div class="rank-chart" id="topProductsChart"></div>
+                        </article>
+                        <article>
+                            <h3>Productos con pocas ventas</h3>
+                            <div class="rank-chart" id="slowProductsChart"></div>
+                        </article>
+                    </div>
+                </section>
+            </section>
+
+            <section class="view" id="usuariosView">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Administracion</p>
+                        <h2>Usuarios y roles</h2>
+                    </div>
+                    <button class="primary-btn" id="newUserBtn">Nuevo usuario</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Rol</th>
+                                <th>Estado</th>
+                                <th>Creacion</th>
+                                <th class="actions-col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="view" id="abastecimientoView">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Compras</p>
+                        <h2>Gestion de abastecimiento</h2>
+                    </div>
+                    <button class="primary-btn" id="newSupplyBtn">Asociar proveedor</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Proveedor</th>
+                                <th>Precio compra</th>
+                                <th>Entrega</th>
+                                <th>Estado</th>
+                                <th class="actions-col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="supplyTable"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="view" id="productosView">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Catalogo</p>
+                        <h2>Productos</h2>
+                    </div>
+                    <button class="primary-btn" id="newProductBtn">Nuevo producto</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Codigo</th>
+                                <th>Producto</th>
+                                <th>Categoria</th>
+                                <th>Stock</th>
+                                <th>Precio</th>
+                                <th>Estado</th>
+                                <th class="actions-col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTable"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="view" id="proveedoresView">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Abastecimiento</p>
+                        <h2>Proveedores</h2>
+                    </div>
+                    <button class="primary-btn" id="newSupplierBtn">Nuevo proveedor</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Proveedor</th>
+                                <th>NIT</th>
+                                <th>Telefono</th>
+                                <th>Email</th>
+                                <th>Direccion</th>
+                                <th class="actions-col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="suppliersTable"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="view" id="operacionesView">
+                <div class="operation-grid">
+                    <form class="panel form-panel" id="saleForm">
+                        <div class="panel-header">
+                            <div>
+                                <p class="eyebrow">Salida</p>
+                                <h2>Registrar venta</h2>
+                            </div>
+                        </div>
+                        <label>Producto
+                            <input type="search" id="saleProductSearch" placeholder="Filtrar producto por codigo, nombre o categoria">
+                            <select name="productoId" id="saleProduct" required></select>
+                        </label>
+                        <label>Cantidad
+                            <input name="cantidad" type="number" min="1" required>
+                        </label>
+                        <label>Observacion
+                            <textarea name="observacion" rows="3" placeholder="Venta en mostrador"></textarea>
+                        </label>
+                        <button class="primary-btn" type="submit">Guardar venta</button>
+                    </form>
+
+                    <form class="panel form-panel" id="purchaseForm">
+                        <div class="panel-header">
+                            <div>
+                                <p class="eyebrow">Entrada</p>
+                                <h2>Registrar compra</h2>
+                            </div>
+                        </div>
+                        <label>Producto
+                            <input type="search" id="purchaseProductSearch" placeholder="Filtrar producto por codigo, nombre o categoria">
+                            <select name="productoId" id="purchaseProduct" required></select>
+                        </label>
+                        <label>Proveedor
+                            <select name="proveedorId" id="purchaseSupplier" required></select>
+                        </label>
+                        <div class="form-row">
+                            <label>Cantidad
+                                <input name="cantidad" type="number" min="1" required>
+                            </label>
+                            <label>Precio unitario
+                                <input name="precioUnitario" type="number" min="1" step="0.01" required>
+                            </label>
+                        </div>
+                        <label>Observacion
+                            <textarea name="observacion" rows="3" placeholder="Reposicion de inventario"></textarea>
+                        </label>
+                        <button class="primary-btn" type="submit">Guardar compra</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="view" id="alertasView">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Riesgos</p>
+                        <h2>Alertas de inventario</h2>
+                    </div>
+                    <button class="ghost-btn" id="historyAlertsBtn">Ver historial</button>
+                </div>
+                <div class="alert-grid" id="alertsList"></div>
+            </section>
+
+            <section class="view" id="movimientosView">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Auditoria</p>
+                        <h2>Movimientos</h2>
+                    </div>
+                    <button class="primary-btn" id="exportBtn">Exportar Excel</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Tipo</th>
+                                <th>Producto</th>
+                                <th>Proveedor</th>
+                                <th>Cantidad</th>
+                                <th>Total</th>
+                                <th>Usuario</th>
+                            </tr>
+                        </thead>
+                        <tbody id="movementsTable"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <dialog class="modal" id="productModal">
+        <form method="dialog" class="modal-card" id="productForm">
+            <div class="modal-head">
+                <div>
+                    <p class="eyebrow">Producto</p>
+                    <h2 id="productModalTitle">Nuevo producto</h2>
+                </div>
+                <button class="icon-btn" type="button" data-close="productModal" aria-label="Cerrar">x</button>
+            </div>
+            <input type="hidden" name="id">
+            <div class="form-row">
+                <label>Codigo
+                    <input name="codigo" required maxlength="40">
+                </label>
+                <label>Categoria
+                    <input name="categoria" required maxlength="80">
+                </label>
+            </div>
+            <label>Nombre
+                <input name="nombre" required maxlength="120">
+            </label>
+            <label>Descripcion
+                <textarea name="descripcion" rows="3"></textarea>
+            </label>
+            <div class="form-row">
+                <label>Precio venta
+                    <input name="precioVenta" type="number" min="1" step="0.01" required>
+                </label>
+                <label>Stock actual
+                    <input name="stockActual" type="number" min="0" required>
+                </label>
+                <label>Stock minimo
+                    <input name="stockMinimo" type="number" min="0" required>
+                </label>
+            </div>
+            <div class="modal-actions">
+                <button class="ghost-btn" type="button" data-close="productModal">Cancelar</button>
+                <button class="primary-btn" type="submit">Guardar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="modal" id="supplierModal">
+        <form method="dialog" class="modal-card" id="supplierForm">
+            <div class="modal-head">
+                <div>
+                    <p class="eyebrow">Proveedor</p>
+                    <h2 id="supplierModalTitle">Nuevo proveedor</h2>
+                </div>
+                <button class="icon-btn" type="button" data-close="supplierModal" aria-label="Cerrar">x</button>
+            </div>
+            <input type="hidden" name="id">
+            <label>Nombre
+                <input name="nombre" required maxlength="120">
+            </label>
+            <div class="form-row">
+                <label>NIT
+                    <input name="nit" maxlength="40">
+                </label>
+                <label>Telefono
+                    <input name="telefono" maxlength="40">
+                </label>
+            </div>
+            <label>Email
+                <input name="email" type="email" maxlength="120">
+            </label>
+            <label>Direccion
+                <textarea name="direccion" rows="3"></textarea>
+            </label>
+            <div class="modal-actions">
+                <button class="ghost-btn" type="button" data-close="supplierModal">Cancelar</button>
+                <button class="primary-btn" type="submit">Guardar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="modal" id="userModal">
+        <form method="dialog" class="modal-card" id="userForm">
+            <div class="modal-head">
+                <div>
+                    <p class="eyebrow">Usuario</p>
+                    <h2>Nuevo usuario</h2>
+                </div>
+                <button class="icon-btn" type="button" data-close="userModal" aria-label="Cerrar">x</button>
+            </div>
+            <input type="hidden" name="id">
+            <label>Nombre
+                <input name="nombre" required maxlength="120">
+            </label>
+            <label>Email
+                <input name="email" type="email" required maxlength="120">
+            </label>
+            <div class="form-row">
+                <label>Rol
+                    <select name="role" required>
+                        <option value="ADMIN">Administrador</option>
+                        <option value="COMPRAS">Encargado de compras</option>
+                        <option value="VENDEDOR">Vendedor</option>
+                        <option value="CONTADOR">Contador</option>
+                    </select>
+                </label>
+                <label>Contrasena
+                    <input name="password" type="password" minlength="8">
+                </label>
+            </div>
+            <label>Estado
+                <select name="activo" required>
+                    <option value="true">Activo</option>
+                    <option value="false">Inactivo</option>
+                </select>
+            </label>
+            <div class="modal-actions">
+                <button class="ghost-btn" type="button" data-close="userModal">Cancelar</button>
+                <button class="primary-btn" type="submit">Guardar usuario</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="modal" id="supplyModal">
+        <form method="dialog" class="modal-card" id="supplyForm">
+            <div class="modal-head">
+                <div>
+                    <p class="eyebrow">Abastecimiento</p>
+                    <h2>Asociar proveedor</h2>
+                </div>
+                <button class="icon-btn" type="button" data-close="supplyModal" aria-label="Cerrar">x</button>
+            </div>
+            <label>Producto
+                <select name="productoId" id="supplyProduct" required></select>
+            </label>
+            <label>Proveedor
+                <select name="proveedorId" id="supplySupplier" required></select>
+            </label>
+            <div class="form-row">
+                <label>Precio compra
+                    <input name="precioCompra" type="number" min="1" step="0.01" required>
+                </label>
+                <label>Tiempo entrega dias
+                    <input name="tiempoEntregaDias" type="number" min="0" required>
+                </label>
+            </div>
+            <div class="modal-actions">
+                <button class="ghost-btn" type="button" data-close="supplyModal">Cancelar</button>
+                <button class="primary-btn" type="submit">Guardar asociacion</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+</body>
+</html>

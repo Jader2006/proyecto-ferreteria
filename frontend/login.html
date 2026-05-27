@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tornillo Feliz | Acceso</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+    <main class="login-shell">
+        <section class="login-hero">
+            <a class="brand hero-brand" href="login.html" aria-label="Tornillo Feliz">
+                <img class="brand-logo" src="assets/logo.png" alt="Logo El Tornillo Feliz">
+                <span>
+                    <strong>Tornillo Feliz</strong>
+                    <small>Inventario inteligente</small>
+                </span>
+            </a>
+            <div class="hero-copy">
+                <p class="eyebrow">Ferreteria El Tornillo Feliz</p>
+                <h1>Control claro para comprar, vender y reponer a tiempo.</h1>
+                <p>Un panel limpio para seguir existencias, proveedores, alertas y movimientos sin perder velocidad en el mostrador.</p>
+            </div>
+            <div class="hero-stats" aria-label="Modulos incluidos">
+                <span>Productos</span>
+                <span>Compras</span>
+                <span>Ventas</span>
+                <span>Reportes</span>
+            </div>
+        </section>
+
+        <section class="login-panel" aria-labelledby="loginTitle">
+            <form class="login-card" id="loginForm">
+                <div>
+                    <p class="eyebrow">Acceso seguro</p>
+                    <h2 id="loginTitle">Iniciar sesion</h2>
+                    <p class="muted">Ingresa con una cuenta existente en la base de datos.</p>
+                </div>
+
+                <label>Email
+                    <input id="email" name="email" type="email" autocomplete="email" required>
+                </label>
+
+                <label>Contrasena
+                    <input id="password" name="password" type="password" autocomplete="current-password" required>
+                </label>
+
+                <button class="primary-btn full" type="submit">Entrar al panel</button>
+                <p class="form-message" id="loginMessage"></p>
+            </form>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
